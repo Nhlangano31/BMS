@@ -1,0 +1,55 @@
+### Register a new admin user
+POST http://localhost:8081/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "email": "admin@bms.com",
+  "password": "Admin@123",
+  "fullName": "System Administrator",
+  "role": "ADMIN"
+}
+
+###
+
+### Login with the admin user
+POST http://localhost:8081/api/v1/auth/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "Admin@123"
+}
+
+###
+
+### Try to register a duplicate user (should fail with 409 Conflict)
+POST http://localhost:8081/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "email": "another@bms.com",
+  "password": "Admin@123",
+  "fullName": "Duplicate Admin",
+  "role": "ADMIN"
+}
+
+###
+
+### Register a regular user (VIEWER role)
+POST http://localhost:8081/api/v1/auth/register
+Content-Type: application/json
+
+{
+  "username": "john_doe",
+  "email": "john@bms.com",
+  "password": "John@123",
+  "fullName": "John Doe",
+  "role": "VIEWER"
+}
+
+###
+
+### Health check
+GET http://localhost:8081/actuator/health
